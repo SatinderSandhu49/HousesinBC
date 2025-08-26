@@ -1,0 +1,71 @@
+      {/* Property Search Section */}
+      <section className="section section-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">Property Search</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Search for properties with real MLS data and advanced filtering options
+            </p>
+          </div>
+          
+          <div className="card mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div>
+                <label className="form-label">Location</label>
+                <input
+                  type="text"
+                  placeholder="Enter city or neighborhood"
+                  value={searchParams.location}
+                  onChange={(e) => setSearchParams({...searchParams, location: e.target.value})}
+                  className="form-input"
+                />
+              </div>
+              <div>
+                <label className="form-label">Min Price</label>
+                <input
+                  type="number"
+                  placeholder="$500,000"
+                  value={searchParams.minPrice}
+                  onChange={(e) => setSearchParams({...searchParams, minPrice: e.target.value})}
+                  className="form-input"
+                />
+              </div>
+              <div>
+                <label className="form-label">Max Price</label>
+                <input
+                  type="number"
+                  placeholder="$1,500,000"
+                  value={searchParams.maxPrice}
+                  onChange={(e) => setSearchParams({...searchParams, maxPrice: e.target.value})}
+                  className="form-input"
+                />
+              </div>
+              <div className="flex items-end">
+                <button
+                  onClick={() => setSearchParams({...searchParams, location: searchParams.location || "Vancouver"})}
+                  disabled={searchLoading}
+                  className="btn btn-primary w-full"
+                >
+                  {searchLoading ? (
+                    <><i className="fas fa-spinner fa-spin mr-2"></i>Searching...</>
+                  ) : (
+                    <><i className="fas fa-search mr-2"></i>Search Properties</>
+                  )}
+                </button>
+              </div>
+            </div>
+            
+            {searchResults && (
+              <div className="border-t pt-6">
+                <h3 className="text-lg font-bold mb-4">Search Results</h3>
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <p className="text-gray-600 text-center">
+                    <i className="fas fa-info-circle mr-2"></i>
+                    Live property search results will appear here with real MLS data including photos, details, and contact information.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>

@@ -1,0 +1,275 @@
+Project Overview
+Build a responsive, interactive website targeting first-time home buyers in British Columbia. The site will feature a lead-generation landing page, content pages (government incentives, mortgage market, Lower Mainland pricing), a blog section, a chatbot, and webinar signup functionality. Use HTML, JavaScript, Tailwind CSS for styling, Node.js with Express for backend form handling, and SQLite for lead storage. Incorporate interactive elements like a mortgage calculator, Google Maps for pricing, and a Tidio chatbot. Host on Replit and optimize for SEO to drive organic traffic.
+
+Requirements
+1. Tech Stack
+Frontend: HTML, JavaScript, Tailwind CSS (via CDN).
+Backend: Node.js with Express for form submissions and webinar signups.
+Database: SQLite to store leads (name, email, phone, webinar opt-in).
+Chatbot: Tidio (free tier) for real-time engagement.
+Interactive Features:
+Mortgage calculator (JavaScript).
+Google Maps API for Lower Mainland pricing (or static map with JS interactivity).
+Form validation and lead capture.
+SEO: Optimize for keywords like “first-time home buyer BC,” “BC home buyer guide,” and “affordable homes Vancouver.”
+Responsive Design: Mobile-friendly using Tailwind’s responsive utilities.
+Analytics: Google Analytics for tracking conversions.
+2. File Structure
+text
+
+Collapse
+
+Wrap
+
+Copy
+├── index.html              # Homepage
+├── landing.html            # Lead-generation landing page
+├── incentives.html         # Government incentives page
+├── mortgage.html           # Mortgage market page
+├── pricing.html            # Lower Mainland pricing page
+├── blog/
+│   ├── index.html          # Blog homepage
+│   ├── post1.html          # Sample blog post
+│   ├── post2.html          # Sample blog post
+├── server.js               # Node.js/Express backend
+├── package.json            # Dependencies
+├── public/
+│   ├── css/
+│   │   └── styles.css      # Custom CSS (if needed)
+│   ├── js/
+│   │   └── scripts.js      # Frontend JavaScript (calculator, map, forms)
+│   ├── images/             # Property and lifestyle images
+├── database/
+│   └── leads.db            # SQLite database
+3. Detailed Page Content and Features
+a. Homepage (index.html)
+Purpose: Introduce first-time buyers to the site and guide them to key pages.
+Content:
+Hero Section:
+Headline: “Your First Home in BC Starts Here.”
+Subheadline: “Discover affordable homes, government incentives, and expert tips for first-time buyers.”
+CTA: “Get Your Free First-Time Home Buyers’ Guide” (links to landing.html).
+Visual: Vibrant image of a young couple in a BC condo (e.g., Surrey or Burnaby).
+Quick Links:
+Cards linking to incentives.html, mortgage.html, pricing.html, and blog/index.html.
+Example: “Learn About BC Incentives” with icon and brief description.
+Testimonial: “With [Your Agency], we bought our first home in Langley for $450,000 and saved $8,000 in taxes!” – Sarah & Tom.
+Footer: Contact info (email, phone), social media links, and navigation to all pages.
+Design:
+Tailwind CSS: Blue and white color scheme for trust and approachability.
+Responsive: Stack cards vertically on mobile.
+SEO: Meta tags for “first-time home buyer BC” and “BC real estate.”
+b. Landing Page (landing.html)
+Purpose: Capture leads via ads offering a “Free First-Time Home Buyers’ Guide.”
+Content:
+Hero Section:
+Headline: “Unlock Your BC Dream Home: Free First-Time Home Buyers’ Guide.”
+Subheadline: “Learn how to buy your first home with government incentives, mortgage tips, and affordable market insights.”
+Visual: Image of a happy couple in a starter home.
+Form:
+Fields: Name, email, phone, checkbox for “Join our monthly webinar.”
+Validation: Ensure email format, required fields.
+CTA: “Get Your Free Guide Now” (submits to /api/leads).
+Trust Signals:
+Testimonial: “This guide made buying our first condo in Burnaby so easy!” – Emily & Jack.
+Affiliations: BC Real Estate Association logo (placeholder).
+Value Proposition:
+Bullet points: “Discover tax exemptions,” “Find affordable neighborhoods,” “Get mortgage-ready.”
+Backend:
+POST /api/leads: Save lead data to SQLite (name, email, phone, webinar_optin).
+Return JSON: { message: "Lead saved" } or error.
+SEO: Meta tags for “first-time home buyer guide BC” and “BC home buyer incentives.”
+Analytics: Track form submissions with Google Analytics.
+c. Government Incentives Page (incentives.html)
+Purpose: Educate buyers on BC-specific programs to save money.
+Content:
+Headline: “Save Thousands with BC Government Incentives.”
+Subheadline: “Explore programs designed for first-time home buyers.”
+Sections:
+First Time Home Buyers’ Program:
+Description: Exempts property transfer tax (full for homes <$500,000, partial up to $525,000).
+Eligibility: Canadian citizen/PR, BC resident, first-time buyer.
+Example: “Save $8,000 on a $500,000 condo.”
+Home Buyer’s Plan:
+Description: Withdraw up to $35,000 tax-free from RRSPs for down payment.
+Details: Repay within 15 years, couples can withdraw $70,000.
+GST Rebate:
+Description: Partial rebate for new homes <$450,000.
+Example: “Save up to $4,200 on a new condo.”
+Interactive Feature:
+JS-based “Savings Calculator”:
+Inputs: Home price, RRSP contribution.
+Output: Estimated savings from tax exemption and RRSP withdrawal.
+Example: `$500,000 home → $8,000 tax savings + $35,000 RRSP.”
+Visuals:
+Infographic: Summarize savings (e.g., “$8,000 tax-free on a $500K home”).
+Images: BC homes or happy buyers.
+CTA:
+“See if You Qualify” (form to /api/leads).
+“Download Our Free Guide” (links to landing.html).
+SEO: Keywords: “BC first-time home buyer incentives,” “property transfer tax exemption BC.”
+Analytics: Track calculator usage.
+d. Mortgage Market Page (mortgage.html)
+Purpose: Explain mortgage basics and help buyers prepare.
+Content:
+Headline: “Get Mortgage-Ready as a First-Time Buyer.”
+Subheadline: “Understand pre-approval, down payments, and rates.”
+Sections:
+Pre-Approval:
+Importance: Locks in budget, strengthens offers.
+Steps: Contact a broker, provide income/debt info.
+Down Payment:
+Minimum: 5% for <$500,000, 10% for $500,000-$1M.
+CMHC Insurance: Required for <20% down, adds 2.8-4% to loan.
+Example: “$500,000 home → $25,000 down + $12,000 CMHC.”
+Interest Rates:
+2025 Context: Fixed (~4-5%), variable (~3-4%).
+Pros/Cons: Fixed for stability, variable for potential savings.
+Interactive Feature:
+Mortgage Calculator (in public/js/scripts.js):
+Inputs: Loan amount, interest rate, term (e.g., 25 years).
+Output: Monthly payment, total interest.
+Formula: M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1 ] (M = monthly payment, P = principal, i = monthly rate, n = number of payments).
+Example: `$400,000 loan, 4% rate, 25 years → $2,110/month.”
+Visuals:
+Chart: Fixed vs. variable rates (2024-2025 trends).
+Table: Down payment requirements by price.
+CTA:
+“Calculate Your Mortgage” (triggers calculator).
+“Speak to a Mortgage Expert” (form to /api/leads).
+SEO: Keywords: “first-time buyer mortgage BC,” “mortgage calculator Vancouver.”
+Analytics: Track calculator submissions.
+e. Lower Mainland Pricing Page (pricing.html)
+Purpose: Showcase affordable neighborhoods with interactive map.
+Content:
+Headline: “Find Your Perfect Neighborhood in the Lower Mainland.”
+Subheadline: “Explore home prices, conditions, and lifestyles.”
+Interactive Map:
+Use Google Maps API (free tier, requires API key):
+Pins for: Vancouver, Burnaby, Surrey, Richmond, Coquitlam, Langley.
+Pin Details (popup on click):
+Median Price: E.g., Vancouver condos (~$750,000), Surrey townhouses (~$600,000), Langley detached (~$1.2M).
+Condition: E.g., “Surrey: High demand, new developments,” “Burnaby: Competitive condos.”
+Lifestyle: E.g., “Burnaby: Transit access,” “Langley: Family-friendly.”
+Fallback: Static map image with JS-driven clickable areas if API setup is complex.
+Comparison Table:
+Columns: Neighborhood, Price Range, Property Type, Pros, Cons.
+Example: “Surrey: $400K-$600K, Condo/Townhouse, Affordable, Longer commute.”
+Visuals:
+Photos: Starter homes in each area (from public/images/).
+Map screenshot (if static).
+CTA:
+“Browse Homes in [City]” (form to /api/leads).
+“Get a Free Market Report” (links to landing.html).
+SEO: Keywords: “Lower Mainland home prices,” “affordable neighborhoods Vancouver.”
+Analytics: Track map interactions (e.g., pin clicks).
+f. Blog Section (blog/)
+Purpose: Drive organic traffic and establish authority.
+Blog Homepage (index.html):
+List 2 sample posts with thumbnails, titles, excerpts, and “Read More” links.
+CTA: “Subscribe for Market Updates” (form to /api/leads).
+Sample Posts:
+post1.html: “Top 5 Affordable Neighborhoods for First-Time Buyers in BC” (800 words).
+Content: List Chilliwack, Abbotsford, Surrey, Langley, Kamloops. Include prices, growth potential, and lifestyle.
+CTA: “Download Our Free Neighborhood Guide.”
+post2.html: “How to Save for a Down Payment in Vancouver” (800 words).
+Content: Tips (budgeting, high-interest savings, side hustles), example plan ($25,000 in 2 years).
+CTA: “Get Our Free Budget Planner.”
+Design:
+Tailwind CSS: Clean layout with post cards.
+Responsive: Grid on desktop, list on mobile.
+SEO: Keywords: “BC real estate blog,” “first-time home buyer tips Surrey.”
+Analytics: Track post views and form submissions.
+4. Chatbot
+Integration: Use Tidio (free tier):
+Add <script src="https://code.tidio.co/YOUR_TIDIO_KEY.js"></script> to all pages.
+Configure in Tidio dashboard:
+FAQs: “What’s the First Time Home Buyers’ Program?” “How much is a down payment?”
+Lead Capture: “Want a free guide? Enter your email!”
+Prompts: “Ready to buy your first home in BC? Ask me anything!”
+Placement: Bottom-right corner, all pages.
+Analytics: Track chatbot interactions (e.g., lead captures).
+5. Webinar Signup
+Purpose: Register users for monthly webinar (“How to Buy Your First Home in BC”).
+Form:
+Add to landing.html and incentives.html.
+Fields: Name, email, phone, webinar date (dropdown: first Wednesday of next 3 months).
+Submits to /api/webinar (store in SQLite: name, email, phone, webinar_date).
+Confirmation: “Thank you! We’ll send a Zoom link soon.”
+Backend:
+GET /api/webinar-dates: Return JSON with upcoming dates (e.g., “2025-07-02,” “2025-08-06”).
+Analytics: Track signups.
+6. Backend (server.js)
+Dependencies (package.json):
+json
+
+Collapse
+
+Wrap
+
+Copy
+{
+  "name": "first-time-buyer-website",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
+Endpoints:
+POST /api/leads: Save lead data (name, email, phone, webinar_optin).
+POST /api/webinar: Save webinar signup data.
+GET /api/webinar-dates: Return upcoming webinar dates.
+Database: SQLite with tables:
+leads: id, name, email, phone, webinar_optin.
+webinar_signups: id, name, email, phone, webinar_date.
+Setup:
+Initialize database in server.js.
+Sanitize inputs to prevent SQL injection.
+7. Interactive Features
+Mortgage Calculator (public/js/scripts.js):
+HTML: <input> for loan amount, rate, term; <button> to calculate; <div> for result.
+JS: Calculate monthly payment using formula above. Display: “Your monthly payment: $X.”
+Savings Calculator (incentives.html):
+Inputs: Home price, RRSP amount.
+Logic: If price <$500K, tax saving = price × 0.016; if $500K-$525K, partial. Add RRSP.
+Output: “You could save $X with incentives.”
+Google Maps (pricing.html):
+Use Google Maps JavaScript API (free tier, ~$200 credit).
+Embed map with pins for 6 cities.
+Popups: Show price, condition, lifestyle on click.
+Fallback: Static map with JS-driven <div> overlays.
+8. Additional Features
+Forms: Validate inputs (email format, required fields) with JS.
+Images: Use Unsplash placeholders in public/images/ (BC condos, townhouses).
+Security: Use express-sanitizer for form inputs.
+Performance: Minify CSS/JS, optimize images (<200KB).
+Deliverables
+Fully functional website with all pages.
+Backend API for lead and webinar storage.
+Interactive features (calculators, map).
+Tidio chatbot integration.
+Two sample blog posts.
+Documentation in README.md:
+Setup instructions.
+Dependencies (npm install).
+How to get Google Maps/Tidio API keys.
+Running the server (npm start).
+Notes
+Budget: Free tools (Tailwind CDN, SQLite, Tidio free tier). Google Maps API free tier sufficient.
+Timeline: 1-2 weeks for MVP.
+Testing:
+Forms: Submit and verify data in SQLite.
+Calculators: Test edge cases (e.g., $0 loan).
+Map: Ensure pins load and popups work.
+Mobile: Test responsiveness on Replit’s preview.
+SEO:
+Meta descriptions: 150-160 characters per page.
+Alt tags for images: E.g., “Surrey condo for first-time buyers.”
+Replit:
+Use Node.js template.
+Configure replit.nix for Node.js and SQLite if needed.
+Share preview link for testing.
